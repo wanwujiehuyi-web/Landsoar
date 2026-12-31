@@ -117,10 +117,16 @@ if (-not (Ensure-FileFromUrls -Label "sherpa-onnx-1.10.42.aar" -Destination $Aar
     throw "Failed to download sherpa-onnx-1.10.42.aar"
 }
 
-# 2. Silero Neural VAD (~2.21 MB)
-if (-not (Ensure-FileFromUrls -Label "silero_vad_v5.onnx" -Destination $SileroModelPath -Urls @($SileroUrl) -MinBytes 100000)) {
+# 2. Silero Neural VAD v5 (~2.21 MB, SHA-256 verified)
+$SileroExpectedSha256 = "6b99cbfd39246b6706f98ec13c7c50c6b299181f2474fa05cbc8046acc274396"
+if (-not (Ensure-FileFromUrls -Label "silero_vad_v5.onnx" -Destination $SileroModelPath -Urls @($SileroUrl) -MinBytes 1000000)) {
     throw "Failed to download silero_vad_v5.onnx"
 }
+$actualSileroSha = (Get-FileHash -Path $SileroModelPath -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($actualSileroSha -ne $SileroExpectedSha256) {
+    throw "silero_vad_v5.onnx SHA-256 mismatch: expected $SileroExpectedSha256, got $actualSileroSha"
+}
+Write-Host "[SHA ] silero_vad_v5.onnx SHA-256 verified ($actualSileroSha)" -ForegroundColor Green
 
 # 3. SenseVoice-Small int8 model (~228 MB) & tokens.txt (~0.30 MB)
 $gotModel = Ensure-FileFromUrls -Label "SenseVoice-Small model.int8.onnx" -Destination $SenseModelPath -Urls @(

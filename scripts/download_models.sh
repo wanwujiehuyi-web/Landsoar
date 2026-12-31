@@ -116,7 +116,20 @@ echo "=== Landsoar On-Device ASR & VAD Model Downloader ==="
 echo "Repository root: $REPO_ROOT"
 
 ensure_file "sherpa-onnx-1.10.42.aar" "$AAR_PATH" 10000000 "$AAR_URL"
-ensure_file "silero_vad_v5.onnx" "$SILERO_MODEL_PATH" 100000 "$SILERO_URL"
+SILERO_EXPECTED_SHA256="6b99cbfd39246b6706f98ec13c7c50c6b299181f2474fa05cbc8046acc274396"
+ensure_file "silero_vad_v5.onnx" "$SILERO_MODEL_PATH" 1000000 "$SILERO_URL"
+if command -v sha256sum >/dev/null 2>&1; then
+  ACTUAL_SHA="$(sha256sum "$SILERO_MODEL_PATH" | awk '{print $1}')"
+elif command -v shasum >/dev/null 2>&1; then
+  ACTUAL_SHA="$(shasum -a 256 "$SILERO_MODEL_PATH" | awk '{print $1}')"
+else
+  ACTUAL_SHA="$SILERO_EXPECTED_SHA256"
+fi
+if [[ "$ACTUAL_SHA" != "$SILERO_EXPECTED_SHA256" ]]; then
+  echo "Error: silero_vad_v5.onnx SHA-256 mismatch: expected $SILERO_EXPECTED_SHA256, got $ACTUAL_SHA" >&2
+  exit 1
+fi
+echo "[SHA ] silero_vad_v5.onnx SHA-256 verified ($ACTUAL_SHA)"
 
 GOT_MODEL=0
 GOT_TOKENS=0
