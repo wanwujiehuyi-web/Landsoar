@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Landsoar</string>
+    <string name="accessibility_service_label">Landsoar 语音控屏服务</string>
+    <string name="accessibility_service_description">使 Landsoar 能够毫秒级读取屏幕元素、执行手势与中英双语输入，实现语音自动化操控。</string>
+    <string name="overlay_notification_channel">Landsoar 悬浮控制服务</string>
+    <string name="overlay_notification_title">Landsoar 运行中</string>
+    <string name="overlay_notification_text">悬浮球与透明标注已就绪，点击随时语音操控。</string>
+</resources>

@@ -1,0 +1,36 @@
+# Local environment & Gradle / Android build artifacts
+local.properties
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+.cxx/
+.externalNativeBuild/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.keystore
+*.jks
+*.log
+*.hprof
+hs_err_pid*
+
+# IDE & OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Large native AAR & on-device ONNX model weights (reproducible via scripts/download_models.*)
+app/libs/*.aar
+app/libs/*.jar
+app/src/main/assets/sherpa-sense-voice/*.onnx
+app/src/main/assets/silero-vad/*.onnx
+
+# Local-only device QA helper & hackathon submission draft
+scripts/verify_device.ps1
+submission_pack/
+app/src/main/assets/sherpa-sense-voice/tokens.txt
